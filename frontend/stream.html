@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeSpace - Stream Music</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>🎵 VibeSpace</h1>
+                <p class="tagline">Music on the Blockchain</p>
+            </div>
+            <nav class="navbar">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="stream.html" class="nav-link active">Browse Music</a>
+                    <a href="artist.html" class="nav-link">Artist Dashboard</a>
+                </div>
+                <div class="nav-actions">
+                    <span id="walletBalance" class="wallet-balance"></span>
+                    <button id="connectBtn" class="connect-btn">Connect Wallet</button>
+                    <span id="walletAddress" class="wallet-address"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1>Welcome to VibeSpace</h1>
+            <p>Discover music. Support artists directly. All on the blockchain.</p>
+            <button class="btn btn-primary" id="subscribeBtn">Get Premium - 0.001 ETH/month</button>
+        </section>
+
+        <!-- Category Filter -->
+        <div class="category-pills">
+            <div class="pill active">All</div>
+            <div class="pill">Hip Hop</div>
+            <div class="pill">Electronic</div>
+            <div class="pill">Rock</div>
+            <div class="pill">Pop</div>
+            <div class="pill">Jazz</div>
+            <div class="pill">Classical</div>
+        </div>
+
+        <!-- Recently Played -->
+        <section class="section">
+            <div class="section-header">
+                <h2>Recently Played</h2>
+                <a href="#" class="see-all">See all</a>
+            </div>
+            <div class="playlist-grid" id="recentlyPlayed">
+                <!-- Will be populated by JS -->
+            </div>
+        </section>
+
+        <!-- Your Library -->
+        <section class="section">
+            <div class="section-header">
+                <h2>Your Library</h2>
+                <a href="#" class="see-all">See all</a>
+            </div>
+            <div class="playlist-grid" id="yourLibrary">
+                <!-- Will be populated by JS -->
+            </div>
+        </section>
+
+        <!-- Trending Now -->
+        <section class="section">
+            <div class="section-header">
+                <h2>Trending Now</h2>
+                <a href="#" class="see-all">See all</a>
+            </div>
+            <div class="playlist-grid" id="trendingNow">
+                <!-- Will be populated by JS -->
+            </div>
+        </section>
+
+        <!-- Made For You -->
+        <section class="section">
+            <div class="section-header">
+                <h2>Made For You</h2>
+                <a href="#" class="see-all">See all</a>
+            </div>
+            <div class="playlist-grid" id="madeForYou">
+                <!-- Will be populated by JS -->
+            </div>
+        </section>
+
+        <!-- Top Artists -->
+        <section class="section">
+            <div class="section-header">
+                <h2>Top Artists</h2>
+                <a href="#" class="see-all">See all</a>
+            </div>
+            <div class="playlist-grid" id="topArtists">
+                <!-- Will be populated by JS -->
+            </div>
+        </section>
+
+        <!-- All Songs -->
+        <section class="section" id="allSongsSection">
+            <div class="section-header">
+                <h2>All Songs on Chain</h2>
+            </div>
+            <div class="songs-list" id="songsList">
+                <p class="empty-state">No songs yet. Be the first artist to upload!</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Player Bar -->
+    <div id="playerBar" class="player-bar" style="display:none;">
+        <div class="player-content">
+            <div class="song-info">
+                <p id="currentSongTitle">No song playing</p>
+                <p id="currentArtist">-</p>
+            </div>
+            <div class="player-controls">
+                <button id="playBtn" class="play-btn">▶</button>
+                <button id="stopBtn" class="play-btn">■</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Built on Ethereum • Transparent • Decentralized</p>
+        <p id="contractLink"></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/web3@latest/dist/web3.min.js"></script>
+    <script src="app.js"></script>
+    <script src="stream-demo.js"></script>
+</body>
+</html>

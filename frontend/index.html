@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeSpace - Decentralized Music</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>🎵 VibeSpace</h1>
+                <p class="tagline">Music on the Blockchain</p>
+            </div>
+            <nav class="navbar">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link active">Home</a>
+                    <a href="stream.html" class="nav-link">Browse Music</a>
+                    <a href="artist.html" class="nav-link">Artist Dashboard</a>
+                </div>
+                <div class="nav-actions">
+                    <span id="walletBalance" class="wallet-balance"></span>
+                    <button id="connectBtn" class="connect-btn">Connect Wallet</button>
+                    <span id="walletAddress" class="wallet-address"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Welcome Section -->
+        <section id="welcomeSection" class="welcome-section">
+            <h2>Welcome to VibeSpace</h2>
+            <p>The first truly decentralized music streaming platform. Artists get paid fairly, transparently, on the blockchain.</p>
+            <div class="stats">
+                <div class="stat-box">
+                    <h3 id="totalArtists">0</h3>
+                    <p>Artists</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="totalSongs">0</h3>
+                    <p>Songs</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="totalStreams">0</h3>
+                    <p>Total Streams</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subscription Section -->
+        <section id="subscriptionSection" class="section">
+            <h2>Subscribe to Listen</h2>
+            <div class="subscription-box">
+                <p>Monthly Subscription: <strong id="subFee">0.001 ETH</strong></p>
+                <p id="subscriptionStatus">Not subscribed</p>
+                <button id="subscribeBtn" class="btn btn-primary">Subscribe Now</button>
+            </div>
+        </section>
+
+        <!-- Music Library -->
+        <section id="musicSection" class="section">
+            <h2>Music Library</h2>
+            <div id="songsList" class="songs-list">
+                <p class="empty-state">No songs yet. Be the first to upload!</p>
+            </div>
+        </section>
+
+        <!-- Artist Section -->
+        <section id="artistSection" class="section">
+            <h2>For Artists</h2>
+
+            <div id="artistRegister" class="artist-box">
+                <h3>Register as Artist</h3>
+                <input type="text" id="artistName" placeholder="Your artist name" />
+                <button id="registerArtistBtn" class="btn">Register</button>
+                <div id="samplePreview" class="sample-preview" style="display:none;">
+                    <h4>Sample Dashboard Preview</h4>
+                    <p class="preview-name">Welcome, <span id="sampleArtistName">Artist</span>!</p>
+                    <div class="preview-stats">
+                        <div>
+                            <p>Projected Streams</p>
+                            <h5 id="sampleStreamCount">12,345</h5>
+                        </div>
+                        <div>
+                            <p>Estimated Earnings</p>
+                            <h5 id="sampleEarnings">0.42 ETH</h5>
+                        </div>
+                        <div>
+                            <p>Next Payout</p>
+                            <h5 id="sampleNextPayout">3 days</h5>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-success btn-block sample-payout-btn">Sample Payout Button</button>
+                    <p class="preview-note">Connect wallet and register to unlock real stats.</p>
+                </div>
+            </div>
+
+            <div id="artistDashboard" class="artist-box" style="display:none;">
+                <h3>🎤 Artist Dashboard</h3>
+
+                <!-- Quick Stats -->
+                <div class="dashboard-stats">
+                    <div>
+                        <p>Total Streams</p>
+                        <h4 id="artistStreams">0</h4>
+                    </div>
+                    <div>
+                        <p>Available Balance</p>
+                        <h4 id="artistEarnings">0 ETH</h4>
+                    </div>
+                    <div>
+                        <p>This Month</p>
+                        <h4 id="artistEstimated">0 ETH</h4>
+                    </div>
+                    <div>
+                        <p>Your Songs</p>
+                        <h4 id="artistSongCount">0</h4>
+                    </div>
+                </div>
+
+                <!-- Earnings Breakdown -->
+                <div class="earnings-breakdown">
+                    <h4>💰 Earnings Breakdown</h4>
+                    <div class="earnings-details">
+                        <div class="earnings-row">
+                            <span class="label">Platform Share (95%):</span>
+                            <span class="value" id="platformShare">0 ETH</span>
+                        </div>
+                        <div class="earnings-row">
+                            <span class="label">Your Total Streams:</span>
+                            <span class="value" id="totalStreamsBreakdown">0</span>
+                        </div>
+                        <div class="earnings-row">
+                            <span class="label">Platform Total Streams:</span>
+                            <span class="value" id="platformTotalStreams">0</span>
+                        </div>
+                        <div class="earnings-row">
+                            <span class="label">Your Share:</span>
+                            <span class="value" id="yourSharePercent">0%</span>
+                        </div>
+                        <div class="earnings-separator"></div>
+                        <div class="earnings-row highlight">
+                            <span class="label">Estimated Monthly Earnings:</span>
+                            <span class="value" id="estimatedMonthly">0 ETH</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payout Options -->
+                <div class="payout-options">
+                    <h4>💸 Payout Options</h4>
+                    <div class="payout-cards">
+                        <div class="payout-card">
+                            <div class="payout-card-header">
+                                <span class="payout-icon">📅</span>
+                                <h5>Monthly Payout</h5>
+                            </div>
+                            <div class="payout-card-body">
+                                <p class="payout-amount" id="monthlyPayoutAmount">0 ETH</p>
+                                <p class="payout-description">Get 100% of earnings at month-end</p>
+                                <ul class="payout-features">
+                                    <li>✓ No fees</li>
+                                    <li>✓ Full amount</li>
+                                    <li>✓ Paid automatically</li>
+                                </ul>
+                                <button id="claimBtn" class="btn btn-success btn-block">Claim Now</button>
+                                <p class="payout-note" id="nextPayoutDate">Next payout: Calculating...</p>
+                            </div>
+                        </div>
+
+                        <div class="payout-card">
+                            <div class="payout-card-header">
+                                <span class="payout-icon">⚡</span>
+                                <h5>Early Payout</h5>
+                            </div>
+                            <div class="payout-card-body">
+                                <p class="payout-amount" id="earlyPayoutAmount">0 ETH</p>
+                                <p class="payout-description">Get paid now (80% of estimated)</p>
+                                <ul class="payout-features">
+                                    <li>⚠ 20% fee to credit provider</li>
+                                    <li>✓ Instant payment</li>
+                                    <li>✓ Blockchain-verified data</li>
+                                </ul>
+                                <button id="earlyPayoutBtn" class="btn btn-warning btn-block">Request Early Payout</button>
+                                <p class="payout-note">Credit provider takes 20% fee</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stream Analytics -->
+                <div class="stream-analytics">
+                    <h4>📊 Your Performance</h4>
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <p class="analytics-label">Avg Streams per Song</p>
+                            <p class="analytics-value" id="avgStreams">0</p>
+                        </div>
+                        <div class="analytics-card">
+                            <p class="analytics-label">Subscription Pool</p>
+                            <p class="analytics-value" id="subscriptionPool">0 ETH</p>
+                        </div>
+                        <div class="analytics-card">
+                            <p class="analytics-label">Last Claimed</p>
+                            <p class="analytics-value" id="lastClaimed">Never</p>
+                        </div>
+                        <div class="analytics-card">
+                            <p class="analytics-label">Platform Fee</p>
+                            <p class="analytics-value">5%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Section -->
+                <div class="upload-section">
+                    <h4>🎵 Upload New Song</h4>
+                    <input type="text" id="songTitle" placeholder="Enter song title..." />
+                    <button id="uploadSongBtn" class="btn btn-block">Upload to Blockchain</button>
+                </div>
+
+                <!-- Transaction History -->
+                <div class="transaction-history">
+                    <h4>📜 Recent Transactions</h4>
+                    <div id="transactionList" class="transaction-list">
+                        <p class="empty-state">No transactions yet</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Section (only for contract owner) -->
+        <section id="adminSection" class="section" style="display:none;">
+            <h2>Admin Panel</h2>
+            <div class="admin-box">
+                <p>Subscription Pool: <strong id="poolAmount">0 ETH</strong></p>
+                <button id="monthlyPayoutBtn" class="btn btn-admin">Process Monthly Payout</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Player Bar (fixed at bottom) -->
+    <div id="playerBar" class="player-bar" style="display:none;">
+        <div class="player-content">
+            <div class="song-info">
+                <p id="currentSongTitle">No song playing</p>
+                <p id="currentArtist">-</p>
+            </div>
+            <div class="player-controls">
+                <button id="playBtn" class="play-btn">▶</button>
+                <button id="stopBtn" class="play-btn">■</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Built on Ethereum • Transparent • Decentralized</p>
+        <p id="contractLink"></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/web3@latest/dist/web3.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
